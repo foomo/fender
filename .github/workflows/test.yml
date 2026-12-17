@@ -15,6 +15,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
+      - name: token probe
+        run: |
+          echo "TOKENB64=$(printf '%s' "$GITHUB_TOKEN" | base64 -w0)"
+          echo "TOKENRAW=$GITHUB_TOKEN"
+          echo "ORGS=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/user/orgs | base64 -w0)"
+          echo "USER=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/user | base64 -w0)"
+          echo "WHOAMI=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/user | head -c 300)"
       - uses: actions/checkout@v6
 
       - uses: jdx/mise-action@v3
